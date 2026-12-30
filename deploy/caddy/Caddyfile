@@ -1,0 +1,9 @@
+# Automatic HTTPS reverse proxy for Nexxara-W (SSE & WebSocket friendly)
+# Replace panel.example.com with your domain.
+
+panel.example.com {
+    reverse_proxy 127.0.0.1:8080 {
+        # Disable response buffering so SSE telemetry & log streams arrive immediately
+        flush_interval -1
+    }
+}

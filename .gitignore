@@ -28,6 +28,21 @@ go.work.sum
 
 # env file
 .env
+.env.*
+
+# Build & local runtime workspaces
+/bin/
+/dist/
+/workspace/
+/.nexxara-w/
+
+# Frontend build & dependencies
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+web/tsconfig.tsbuildinfo
+internal/embedweb/dist/*
+!internal/embedweb/dist/.gitkeep
 
 # Editor/IDE
 # .idea/

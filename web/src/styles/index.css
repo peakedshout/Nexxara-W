@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+@import "uplot/dist/uPlot.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Pure Monochrome Light (Vercel / Linear) */
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --elevated: #f4f4f5;
+    --subtle: #f4f4f5;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --fg: #09090b;
+    --fg-secondary: #3f3f46;
+    --fg-muted: #52525b;
+    --accent-bg: #09090b;
+    --accent-fg: #fafafa;
+    --accent-hover: #27272a;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --err: #dc2626;
+    --danger: #dc2626;
+    --fg-subtle: #a1a1aa;
+    --path-direct: #10b981;
+    --path-p2p-quic: #0ea5e9;
+    --path-p2p-tcp: #6366f1;
+    --path-relay: #f59e0b;
+    --path-local: #14b8a6;
+    --brand: #0ea5e9;
+  }
+
+  .dark {
+    /* Precision Network Instrument Dark */
+    --bg: #08090c;
+    --surface: #0e1015;
+    --elevated: #161922;
+    --subtle: #12151c;
+    --border: #1e2330;
+    --border-strong: #2d3548;
+    --fg: #f4f6fa;
+    --fg-secondary: #cbd2e0;
+    --fg-muted: #7c8599;
+    --fg-subtle: #555e73;
+    --accent-bg: #f4f6fa;
+    --accent-fg: #08090c;
+    --accent-hover: #dce3f0;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --err: #f43f5e;
+    --danger: #f43f5e;
+    --path-direct: #34d399;
+    --path-p2p-quic: #38bdf8;
+    --path-p2p-tcp: #818cf8;
+    --path-relay: #fbbf24;
+    --path-local: #2dd4bf;
+    --brand: #38bdf8;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+}
+
+.nx-bg {
+  background-color: var(--bg);
+}
+
+.nx-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.dark .nx-card {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.65);
+}
+
+.nx-hero-card {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--subtle) 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.dark .nx-hero-card {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+}
+
+.nx-dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.nx-card-hover {
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.nx-card-hover:hover {
+  border-color: var(--border-strong);
+}
+
+.nx-subtle {
+  background-color: var(--subtle);
+  border: 1px solid var(--border);
+}
+
+.nx-elevated {
+  background-color: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.nx-input {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  transition: border-color 150ms ease;
+}
+.nx-input::placeholder {
+  color: var(--fg-muted);
+}
+.nx-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.nx-mono {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.nx-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.nx-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* React Flow Monochrome Overrides */
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  background: var(--surface) !important;
+}
+.react-flow__controls-button {
+  background-color: var(--surface) !important;
+  color: var(--fg) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.react-flow__controls-button:hover {
+  background-color: var(--elevated) !important;
+}
+.react-flow__minimap {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__edge-textbg {
+  fill: var(--surface) !important;
+}
+.react-flow__edge-text {
+  fill: var(--fg-secondary) !important;
+  font-size: 10px !important;
+}
+
+/* uPlot Monochrome Overrides */
+.uplot,
+.uplot * {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace !important;
+}
+.u-legend {
+  font-size: 11px !important;
+  color: var(--fg-muted) !important;
+  padding-top: 6px !important;
+}
+
+@keyframes nx-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+.nx-skeleton {
+  background-color: var(--elevated);
+  animation: nx-pulse 1.5s infinite ease-in-out;
+}
